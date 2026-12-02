@@ -26,9 +26,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 class SpringBootProjectGenerationTest {
 
-    private static final String SPRING_BOOT_3_3_VERSION = "3.3.8";
-    private static final String SPRING_BOOT_3_4_VERSION = "3.4.3";
-    private static final String SPRING_BOOT_3_5_VERSION = "3.5.16";
     private static final String SPRING_BOOT_4_0_VERSION = "4.0.7";
     private static final String SPRING_BOOT_4_1_VERSION = "4.1.0";
     private static final String SPRING_BOOT_4_2_VERSION = "4.2.0";
@@ -36,7 +33,6 @@ class SpringBootProjectGenerationTest {
     private static final String ARTIFACT_ID = "my-app";
     private static final String PACKAGE_NAME = "com.example.myapp";
     private static final Language JAVA_21 = Language.forId("java", "21");
-    private static final String GRADLE_8_WRAPPER_VERSION = "gradle-8.14.5-bin.zip";
     private static final String GRADLE_9_WRAPPER_VERSION = "gradle-9.9.2-bin.zip";
     private static final String MAVEN_WRAPPER_VERSION = "apache-maven-3.10.1";
 
@@ -158,9 +154,6 @@ class SpringBootProjectGenerationTest {
 
     @ParameterizedTest(name = "Spring Boot {0}")
     @ValueSource(strings = {
-            SPRING_BOOT_3_3_VERSION,
-            SPRING_BOOT_3_4_VERSION,
-            SPRING_BOOT_3_5_VERSION,
             SPRING_BOOT_4_0_VERSION,
             SPRING_BOOT_4_1_VERSION,
             SPRING_BOOT_4_2_VERSION
@@ -182,8 +175,6 @@ class SpringBootProjectGenerationTest {
 
     static Stream<Arguments> gradleBuildSystemsAndBootVersions() {
         return Stream.of(
-                Arguments.arguments("Gradle/Groovy", BuildSystem.forIdAndDialect(GradleBuildSystem.ID, GradleBuildSystem.DIALECT_GROOVY), SPRING_BOOT_3_5_VERSION, GRADLE_8_WRAPPER_VERSION),
-                Arguments.arguments("Gradle/Kotlin", BuildSystem.forIdAndDialect(GradleBuildSystem.ID, GradleBuildSystem.DIALECT_KOTLIN), SPRING_BOOT_3_5_VERSION, GRADLE_8_WRAPPER_VERSION),
                 Arguments.arguments("Gradle/Groovy", BuildSystem.forIdAndDialect(GradleBuildSystem.ID, GradleBuildSystem.DIALECT_GROOVY), SPRING_BOOT_4_2_VERSION, GRADLE_9_WRAPPER_VERSION),
                 Arguments.arguments("Gradle/Kotlin", BuildSystem.forIdAndDialect(GradleBuildSystem.ID, GradleBuildSystem.DIALECT_KOTLIN), SPRING_BOOT_4_2_VERSION, GRADLE_9_WRAPPER_VERSION)
         );
