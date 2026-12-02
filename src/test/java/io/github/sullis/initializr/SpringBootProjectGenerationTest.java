@@ -110,10 +110,8 @@ class SpringBootProjectGenerationTest {
     }
 
     static Stream<Arguments> buildSystems() {
-        return Stream.of(
-                Arguments.arguments("Maven", BuildSystem.forId(MavenBuildSystem.ID)),
-                Arguments.arguments("Gradle/Kotlin", BuildSystem.forIdAndDialect(GradleBuildSystem.ID, GradleBuildSystem.DIALECT_KOTLIN))
-        );
+        return Stream.of(SupportedBuildSystem.values())
+                .map(b -> Arguments.arguments(b.label(), b.buildSystem()));
     }
 
     @ParameterizedTest(name = "{0}")
