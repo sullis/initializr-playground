@@ -35,15 +35,15 @@ sdk env
 ## What's here
 
 [`SpringBootProjectGenerationTest.java`](src/test/java/io/github/sullis/initializr/SpringBootProjectGenerationTest.java)
-generates Spring Boot 3 projects into a JUnit `@TempDir` and asserts on the
+generates Spring Boot 3 and 4 projects into a JUnit `@TempDir` and asserts on the
 generated file tree. Coverage includes:
 
 - Maven, Gradle (Groovy DSL) and Gradle (Kotlin DSL) build files
 - `spring-boot-starter-parent` coordinates in the generated `pom.xml`
-- Maven and Gradle wrappers, including the pinned wrapper versions
+- Maven and Gradle wrappers, including the pinned wrapper versions (Gradle 8 for Boot 3.x, Gradle 9 for Boot 4.x)
 - Main application and test classes for each build system
 - Build-system-specific `.gitignore` contents
-- Generation across multiple Spring Boot 3.x versions
+- Generation across multiple Spring Boot 3.x and 4.x versions
 
 The generator itself is exercised through `ProjectGeneratorTester` and
 `InitializrMetadataTestBuilder` from `initializr-generator-test`, with
@@ -56,7 +56,7 @@ assert on the returned `ProjectStructure`:
 
 ```java
 MutableProjectDescription description = new MutableProjectDescription();
-description.setPlatformVersion(Version.parse("3.5.16"));
+description.setPlatformVersion(Version.parse("4.2.0"));
 description.setBuildSystem(BuildSystem.forId(MavenBuildSystem.ID));
 description.setLanguage(Language.forId("java", "21"));
 // ...
