@@ -7,7 +7,8 @@ import io.spring.initializr.generator.language.Language;
  */
 enum JavaVersion {
 
-    JAVA_21(Language.forId("java", "21"));
+    JAVA_21(Language.forId("java", "21")),
+    JAVA_25(Language.forId("java", "25"));
 
     private final Language language;
 
