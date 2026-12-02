@@ -1,8 +1,6 @@
 package io.github.sullis.initializr;
 
 import io.spring.initializr.generator.buildsystem.BuildSystem;
-import io.spring.initializr.generator.buildsystem.gradle.GradleBuildSystem;
-import io.spring.initializr.generator.buildsystem.maven.MavenBuildSystem;
 import io.spring.initializr.generator.language.Language;
 import io.spring.initializr.generator.packaging.Packaging;
 import io.spring.initializr.generator.project.MutableProjectDescription;
@@ -73,11 +71,11 @@ class SpringBootProjectGenerationTest {
     }
 
     private MutableProjectDescription mavenJavaDescription() {
-        return buildDescription(BuildSystem.forId(MavenBuildSystem.ID));
+        return buildDescription(SupportedBuildSystem.MAVEN.buildSystem());
     }
 
     private MutableProjectDescription gradleKotlinJavaDescription() {
-        return buildDescription(BuildSystem.forIdAndDialect(GradleBuildSystem.ID, GradleBuildSystem.DIALECT_KOTLIN));
+        return buildDescription(SupportedBuildSystem.GRADLE_KOTLIN.buildSystem());
     }
 
     @Test
@@ -148,7 +146,7 @@ class SpringBootProjectGenerationTest {
         String bootVersion = springBootVersion.version();
         ProjectGeneratorTester versionedTester = testerFor(bootVersion, versionTempDir);
 
-        ProjectStructure project = versionedTester.generate(buildDescription(BuildSystem.forId(MavenBuildSystem.ID), bootVersion));
+        ProjectStructure project = versionedTester.generate(buildDescription(SupportedBuildSystem.MAVEN.buildSystem(), bootVersion));
         assertThat(project).hasMavenBuild();
         assertThat(project).mavenBuild()
                 .hasParent("org.springframework.boot", "spring-boot-starter-parent", bootVersion);
