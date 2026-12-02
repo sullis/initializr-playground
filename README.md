@@ -36,7 +36,8 @@ sdk env
 
 [`SpringBootProjectGenerationTest.java`](src/test/java/io/github/sullis/initializr/SpringBootProjectGenerationTest.java)
 generates Spring Boot 4 projects into a JUnit `@TempDir` and asserts on the
-generated file tree. Coverage includes:
+generated file tree. Only Spring Boot 4.x is covered; Spring Boot 3.x is not
+supported. Coverage includes:
 
 - Maven, Gradle (Groovy DSL) and Gradle (Kotlin DSL) build files
 - `spring-boot-starter-parent` coordinates in the generated `pom.xml`
