@@ -39,7 +39,7 @@ generates Spring Boot 4 projects into a JUnit `@TempDir` and asserts on the
 generated file tree. Only Spring Boot 4.2 is covered; earlier versions are not
 supported. Coverage includes:
 
-- Maven, Gradle (Groovy DSL) and Gradle (Kotlin DSL) build files
+- Maven and Gradle (Kotlin DSL) build files
 - `spring-boot-starter-parent` coordinates in the generated `pom.xml`
 - Maven and Gradle wrappers, including the pinned wrapper versions (Gradle 9)
 - Main application and test classes for each build system
