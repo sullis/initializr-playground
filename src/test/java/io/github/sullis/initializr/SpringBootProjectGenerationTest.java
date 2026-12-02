@@ -183,6 +183,16 @@ class SpringBootProjectGenerationTest {
     }
 
     @Test
+    void generatedGradleProjectBuilds(@TempDir Path dir) {
+        ProjectStructure project = testerFor(SpringBootVersion.V4_2_0.version(), dir)
+                .generate(buildDescription(SupportedBuildSystem.GRADLE_KOTLIN.buildSystem()));
+
+        GradleInvoker.Result result = new GradleInvoker(project).run("build");
+
+        assertThat(result.isSuccess()).as(result.output()).isTrue();
+    }
+
+    @Test
     void generatesKotlinDslGradleBuildFile() {
         ProjectStructure project = tester.generate(gradleKotlinJavaDescription());
         assertThat(project).hasKotlinDslGradleBuild();
