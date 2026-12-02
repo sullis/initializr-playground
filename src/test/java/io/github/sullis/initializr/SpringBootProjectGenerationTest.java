@@ -14,12 +14,14 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.EnumSource;
 import org.junit.jupiter.params.provider.MethodSource;
 
 import java.nio.file.Path;
 import java.util.stream.Stream;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
 class SpringBootProjectGenerationTest {
 
@@ -187,7 +189,22 @@ class SpringBootProjectGenerationTest {
         ProjectStructure project = testerFor(SpringBootVersion.V4_2_0.version(), dir)
                 .generate(buildDescription(SupportedBuildSystem.GRADLE_KOTLIN.buildSystem()));
 
-        GradleInvoker.Result result = new GradleInvoker(project).run("build");
+        WrapperInvoker.Result result = new GradleInvoker(project).run("build");
+
+        assertThat(result.isSuccess()).as(result.output()).isTrue();
+    }
+
+    @ParameterizedTest(name = "{0}")
+    @EnumSource(JavaVersion.class)
+    void generatedMavenProjectBuilds(JavaVersion javaVersion, @TempDir Path dir) {
+        int requiredJdk = Integer.parseInt(javaVersion.language().jvmVersion());
+        assumeTrue(Runtime.version().feature() >= requiredJdk,
+                "Requires JDK " + requiredJdk + " or newer, running " + Runtime.version().feature());
+        ProjectStructure project = testerFor(SpringBootVersion.V4_2_0.version(), dir)
+                .generate(buildDescription(SupportedBuildSystem.MAVEN.buildSystem(),
+                        SpringBootVersion.V4_2_0.version(), javaVersion.language()));
+
+        WrapperInvoker.Result result = new MavenInvoker(project).run("verify");
 
         assertThat(result.isSuccess()).as(result.output()).isTrue();
     }
