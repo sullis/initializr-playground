@@ -29,7 +29,7 @@ class SpringBootProjectGenerationTest {
     private static final String GROUP_ID = "com.example";
     private static final String ARTIFACT_ID = "my-app";
     private static final String PACKAGE_NAME = "com.example.myapp";
-    private static final Language JAVA_DEFAULT = Language.forId("java", "21");
+    private static final Language JAVA_DEFAULT = JavaVersion.JAVA_21.language();
     private static final String GRADLE_9_WRAPPER_VERSION = "gradle-9.9.2-bin.zip";
     private static final String MAVEN_WRAPPER_VERSION = "apache-maven-3.10.1";
 
