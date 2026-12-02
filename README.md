@@ -14,7 +14,7 @@ packaging, Spring Boot version) and assert on the result.
 
 | Tool | Version |
 | --- | --- |
-| Java | 21+ ([`.sdkmanrc`](.sdkmanrc) pins `21.0.5-tem`) |
+| Java | 21+ (pinned in [`.sdkmanrc`](.sdkmanrc)) |
 | Maven | 3.9+ |
 
 Both are enforced at build time by the Maven Enforcer Plugin.
