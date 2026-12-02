@@ -24,7 +24,7 @@ import java.util.stream.Stream;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-class SpringBoot3ProjectGenerationTest {
+class SpringBootProjectGenerationTest {
 
     private static final String SPRING_BOOT_3_3_VERSION = "3.3.8";
     private static final String SPRING_BOOT_3_4_VERSION = "3.4.3";

@@ -34,7 +34,7 @@ sdk env
 
 ## What's here
 
-[`SpringBoot3ProjectGenerationTest.java`](src/test/java/io/github/sullis/initializr/SpringBoot3ProjectGenerationTest.java)
+[`SpringBootProjectGenerationTest.java`](src/test/java/io/github/sullis/initializr/SpringBootProjectGenerationTest.java)
 generates Spring Boot 3 projects into a JUnit `@TempDir` and asserts on the
 generated file tree. Coverage includes:
 
