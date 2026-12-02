@@ -33,7 +33,7 @@ class SpringBoot3ProjectGenerationTest {
     private static final String PACKAGE_NAME = "com.example.myapp";
     private static final Language JAVA_21 = Language.forId("java", "21");
     private static final String GRADLE_8_WRAPPER_VERSION = "gradle-8.14.4-bin.zip";
-    private static final String MAVEN_WRAPPER_VERSION = "apache-maven-3.9.12";
+    private static final String MAVEN_WRAPPER_VERSION = "apache-maven-3.9.14";
 
     @TempDir
     Path tempDir;
