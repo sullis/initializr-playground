@@ -156,7 +156,7 @@ class SpringBootProjectGenerationTest {
 
     static Stream<Arguments> gradleBuildSystemsAndBootVersions() {
         return Stream.of(
-                Arguments.arguments("Gradle/Kotlin", BuildSystem.forIdAndDialect(GradleBuildSystem.ID, GradleBuildSystem.DIALECT_KOTLIN), SpringBootVersion.V4_2_0.version(), GRADLE_9_WRAPPER_VERSION)
+                Arguments.arguments(SupportedBuildSystem.GRADLE_KOTLIN.label(), SupportedBuildSystem.GRADLE_KOTLIN.buildSystem(), SpringBootVersion.V4_2_0.version(), GRADLE_9_WRAPPER_VERSION)
         );
     }
 
