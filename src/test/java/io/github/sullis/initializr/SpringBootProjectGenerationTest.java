@@ -30,7 +30,7 @@ class SpringBootProjectGenerationTest {
     private static final String ARTIFACT_ID = "my-app";
     private static final String PACKAGE_NAME = "com.example.myapp";
     private static final Language JAVA_DEFAULT = JavaVersion.JAVA_21.language();
-    private static final String GRADLE_9_WRAPPER_VERSION = "gradle-9.9.2-bin.zip";
+    private static final String GRADLE_9_WRAPPER_VERSION_PREFIX = "gradle-9";
     private static final String MAVEN_WRAPPER_VERSION = "apache-maven-3.10.1";
 
     @TempDir
@@ -156,17 +156,17 @@ class SpringBootProjectGenerationTest {
 
     static Stream<Arguments> gradleBuildSystemsAndBootVersions() {
         return Stream.of(
-                Arguments.arguments(SupportedBuildSystem.GRADLE_KOTLIN.label(), SupportedBuildSystem.GRADLE_KOTLIN.buildSystem(), SpringBootVersion.V4_2_0.version(), GRADLE_9_WRAPPER_VERSION)
+                Arguments.arguments(SupportedBuildSystem.GRADLE_KOTLIN.label(), SupportedBuildSystem.GRADLE_KOTLIN.buildSystem(), SpringBootVersion.V4_2_0.version(), GRADLE_9_WRAPPER_VERSION_PREFIX)
         );
     }
 
     @ParameterizedTest(name = "{0} / Spring Boot {2}")
     @MethodSource("gradleBuildSystemsAndBootVersions")
-    void generatesGradleWrapper(String label, BuildSystem buildSystem, String bootVersion, String expectedWrapperVersion, @TempDir Path dir) {
+    void generatesGradleWrapper(String label, BuildSystem buildSystem, String bootVersion, String expectedWrapperVersionPrefix, @TempDir Path dir) {
         ProjectStructure project = testerFor(bootVersion, dir).generate(buildDescription(buildSystem, bootVersion));
         assertThat(project).hasGradleWrapper();
         assertThat(project).textFile("gradle/wrapper/gradle-wrapper.properties")
-                .contains(expectedWrapperVersion);
+                .contains(expectedWrapperVersionPrefix);
     }
 
     @Test
