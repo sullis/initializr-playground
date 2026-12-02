@@ -14,7 +14,6 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
-import org.junit.jupiter.params.provider.EnumSource;
 import org.junit.jupiter.params.provider.MethodSource;
 
 import java.nio.file.Path;
@@ -56,10 +55,14 @@ class SpringBootProjectGenerationTest {
     }
 
     private MutableProjectDescription buildDescription(BuildSystem buildSystem, String bootVersion) {
+        return buildDescription(buildSystem, bootVersion, JAVA_DEFAULT);
+    }
+
+    private MutableProjectDescription buildDescription(BuildSystem buildSystem, String bootVersion, Language language) {
         MutableProjectDescription description = new MutableProjectDescription();
         description.setPlatformVersion(Version.parse(bootVersion));
         description.setBuildSystem(buildSystem);
-        description.setLanguage(JAVA_DEFAULT);
+        description.setLanguage(language);
         description.setPackaging(Packaging.forId("jar"));
         description.setGroupId(GROUP_ID);
         description.setArtifactId(ARTIFACT_ID);
@@ -107,24 +110,27 @@ class SpringBootProjectGenerationTest {
                 .contains(MAVEN_WRAPPER_VERSION);
     }
 
-    static Stream<Arguments> buildSystems() {
+    static Stream<Arguments> buildSystemsAndJavaVersions() {
         return Stream.of(SupportedBuildSystem.values())
-                .map(b -> Arguments.arguments(b.label(), b.buildSystem()));
+                .flatMap(b -> Stream.of(JavaVersion.values())
+                        .map(j -> Arguments.arguments(b.label(), b.buildSystem(), j)));
     }
 
-    @ParameterizedTest(name = "{0}")
-    @MethodSource("buildSystems")
-    void generatesMainApplicationClass(String label, BuildSystem buildSystem, @TempDir Path dir) {
-        ProjectStructure project = testerFor(SpringBootVersion.V4_2_0.version(), dir).generate(buildDescription(buildSystem));
-        assertThat(project).asJvmModule(JAVA_DEFAULT)
+    @ParameterizedTest(name = "{0} / {2}")
+    @MethodSource("buildSystemsAndJavaVersions")
+    void generatesMainApplicationClass(String label, BuildSystem buildSystem, JavaVersion javaVersion, @TempDir Path dir) {
+        ProjectStructure project = testerFor(SpringBootVersion.V4_2_0.version(), dir)
+                .generate(buildDescription(buildSystem, SpringBootVersion.V4_2_0.version(), javaVersion.language()));
+        assertThat(project).asJvmModule(javaVersion.language())
                 .hasMainSource(PACKAGE_NAME, "MyAppApplication");
     }
 
-    @ParameterizedTest(name = "{0}")
-    @MethodSource("buildSystems")
-    void generatesTestClass(String label, BuildSystem buildSystem, @TempDir Path dir) {
-        ProjectStructure project = testerFor(SpringBootVersion.V4_2_0.version(), dir).generate(buildDescription(buildSystem));
-        assertThat(project).asJvmModule(JAVA_DEFAULT)
+    @ParameterizedTest(name = "{0} / {2}")
+    @MethodSource("buildSystemsAndJavaVersions")
+    void generatesTestClass(String label, BuildSystem buildSystem, JavaVersion javaVersion, @TempDir Path dir) {
+        ProjectStructure project = testerFor(SpringBootVersion.V4_2_0.version(), dir)
+                .generate(buildDescription(buildSystem, SpringBootVersion.V4_2_0.version(), javaVersion.language()));
+        assertThat(project).asJvmModule(javaVersion.language())
                 .hasTestSource(PACKAGE_NAME, "MyAppApplicationTests");
     }
 
@@ -140,13 +146,20 @@ class SpringBootProjectGenerationTest {
                 .contains(".gradle");
     }
 
-    @ParameterizedTest(name = "Spring Boot {0}")
-    @EnumSource(SpringBootVersion.class)
-    void generatesMavenProjectForMultipleSpringBootVersions(SpringBootVersion springBootVersion, @TempDir Path versionTempDir) {
+    static Stream<Arguments> springBootAndJavaVersions() {
+        return Stream.of(SpringBootVersion.values())
+                .flatMap(b -> Stream.of(JavaVersion.values())
+                        .map(j -> Arguments.arguments(b, j)));
+    }
+
+    @ParameterizedTest(name = "Spring Boot {0} / {1}")
+    @MethodSource("springBootAndJavaVersions")
+    void generatesMavenProjectForMultipleSpringBootVersions(SpringBootVersion springBootVersion, JavaVersion javaVersion, @TempDir Path versionTempDir) {
         String bootVersion = springBootVersion.version();
         ProjectGeneratorTester versionedTester = testerFor(bootVersion, versionTempDir);
 
-        ProjectStructure project = versionedTester.generate(buildDescription(SupportedBuildSystem.MAVEN.buildSystem(), bootVersion));
+        ProjectStructure project = versionedTester.generate(
+                buildDescription(SupportedBuildSystem.MAVEN.buildSystem(), bootVersion, javaVersion.language()));
         assertThat(project).hasMavenBuild();
         assertThat(project).mavenBuild()
                 .hasParent("org.springframework.boot", "spring-boot-starter-parent", bootVersion);
