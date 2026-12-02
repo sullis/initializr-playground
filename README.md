@@ -12,9 +12,9 @@ packaging, Spring Boot version) and assert on the result.
 
 ## Requirements
 
-| | |
+| Tool | Version |
 | --- | --- |
-| Java | 21+ (`.sdkmanrc` pins `21.0.5-tem`) |
+| Java | 21+ ([`.sdkmanrc`](.sdkmanrc) pins `21.0.5-tem`) |
 | Maven | 3.9+ |
 
 Both are enforced at build time by the Maven Enforcer Plugin.
@@ -34,7 +34,7 @@ sdk env
 
 ## What's here
 
-`src/test/java/io/github/sullis/initializr/SpringBoot3ProjectGenerationTest.java`
+[`SpringBoot3ProjectGenerationTest.java`](src/test/java/io/github/sullis/initializr/SpringBoot3ProjectGenerationTest.java)
 generates Spring Boot 3 projects into a JUnit `@TempDir` and asserts on the
 generated file tree. Coverage includes:
 
@@ -67,10 +67,11 @@ assertThat(project).hasMavenBuild();
 
 ## Continuous integration
 
-GitHub Actions runs the build on `ubuntu-latest` with JDK 21 for every push and
-pull request to `main` ([`ci.yml`](.github/workflows/ci.yml) →
+GitHub Actions runs the build on `ubuntu-latest` with JDK 21 for every non-docs
+push and pull request to `main` ([`ci.yml`](.github/workflows/ci.yml) →
 [`shared-build.yml`](.github/workflows/shared-build.yml)). Dependency updates
-arrive via Dependabot and auto-merge once CI is green.
+arrive via [Dependabot](.github/dependabot.yml) and auto-merge once CI is green
+([`dependabot-auto-merge.yml`](.github/workflows/dependabot-auto-merge.yml)).
 
 ## Related projects
 
