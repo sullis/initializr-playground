@@ -26,8 +26,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 class SpringBootProjectGenerationTest {
 
-    private static final String SPRING_BOOT_4_0_VERSION = "4.0.7";
-    private static final String SPRING_BOOT_4_1_VERSION = "4.1.0";
     private static final String SPRING_BOOT_4_2_VERSION = "4.2.0";
     private static final String GROUP_ID = "com.example";
     private static final String ARTIFACT_ID = "my-app";
@@ -154,8 +152,6 @@ class SpringBootProjectGenerationTest {
 
     @ParameterizedTest(name = "Spring Boot {0}")
     @ValueSource(strings = {
-            SPRING_BOOT_4_0_VERSION,
-            SPRING_BOOT_4_1_VERSION,
             SPRING_BOOT_4_2_VERSION
     })
     void generatesMavenProjectForMultipleSpringBootVersions(String bootVersion, @TempDir Path versionTempDir) {

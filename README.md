@@ -36,15 +36,14 @@ sdk env
 
 [`SpringBootProjectGenerationTest.java`](src/test/java/io/github/sullis/initializr/SpringBootProjectGenerationTest.java)
 generates Spring Boot 4 projects into a JUnit `@TempDir` and asserts on the
-generated file tree. Only Spring Boot 4.x is covered; Spring Boot 3.x is not
+generated file tree. Only Spring Boot 4.2 is covered; earlier versions are not
 supported. Coverage includes:
 
 - Maven, Gradle (Groovy DSL) and Gradle (Kotlin DSL) build files
 - `spring-boot-starter-parent` coordinates in the generated `pom.xml`
-- Maven and Gradle wrappers, including the pinned wrapper versions (Gradle 9 for Boot 4.x)
+- Maven and Gradle wrappers, including the pinned wrapper versions (Gradle 9)
 - Main application and test classes for each build system
 - Build-system-specific `.gitignore` contents
-- Generation across multiple Spring Boot 4.x versions
 
 The generator itself is exercised through `ProjectGeneratorTester` and
 `InitializrMetadataTestBuilder` from `initializr-generator-test`, with
