@@ -16,7 +16,7 @@
   </licenses>
 
   <properties>
-    <logback.version>1.5.38</logback.version>
+    <logback.version>1.6.5</logback.version>
     <slf4j.version>2.0.18</slf4j.version>
     <skip.tests>false</skip.tests>
   </properties>
@@ -26,7 +26,7 @@
       <dependency>
         <groupId>io.spring.initializr</groupId>
         <artifactId>initializr-bom</artifactId>
-        <version>0.24.0</version>
+        <version>0.25.0</version>
         <type>pom</type>
         <scope>import</scope>
       </dependency>
