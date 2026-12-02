@@ -163,6 +163,8 @@ class SpringBootProjectGenerationTest {
         assertThat(project).hasMavenBuild();
         assertThat(project).mavenBuild()
                 .hasParent("org.springframework.boot", "spring-boot-starter-parent", bootVersion);
+        assertThat(project).textFile("pom.xml")
+                .contains("<java.version>" + javaVersion.language().jvmVersion() + "</java.version>");
     }
 
     static Stream<Arguments> gradleBuildSystemsAndBootVersions() {
