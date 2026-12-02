@@ -28,6 +28,7 @@ class SpringBoot3ProjectGenerationTest {
 
     private static final String SPRING_BOOT_3_3_VERSION = "3.3.8";
     private static final String SPRING_BOOT_3_4_VERSION = "3.4.3";
+    private static final String SPRING_BOOT_3_5_VERSION = "3.5.16";
     private static final String GROUP_ID = "com.example";
     private static final String ARTIFACT_ID = "my-app";
     private static final String PACKAGE_NAME = "com.example.myapp";
@@ -42,7 +43,7 @@ class SpringBoot3ProjectGenerationTest {
 
     @BeforeEach
     void setUp() {
-        this.tester = testerFor(SPRING_BOOT_3_4_VERSION, tempDir);
+        this.tester = testerFor(SPRING_BOOT_3_5_VERSION, tempDir);
     }
 
     private ProjectGeneratorTester testerFor(String bootVersion, Path dir) {
@@ -56,7 +57,7 @@ class SpringBoot3ProjectGenerationTest {
     }
 
     private MutableProjectDescription buildDescription(BuildSystem buildSystem) {
-        return buildDescription(buildSystem, SPRING_BOOT_3_4_VERSION);
+        return buildDescription(buildSystem, SPRING_BOOT_3_5_VERSION);
     }
 
     private MutableProjectDescription buildDescription(BuildSystem buildSystem, String bootVersion) {
@@ -96,7 +97,7 @@ class SpringBoot3ProjectGenerationTest {
     void generatesSpringBootParentInPom() {
         ProjectStructure project = tester.generate(mavenJavaDescription());
         assertThat(project).mavenBuild()
-                .hasParent("org.springframework.boot", "spring-boot-starter-parent", SPRING_BOOT_3_4_VERSION);
+                .hasParent("org.springframework.boot", "spring-boot-starter-parent", SPRING_BOOT_3_5_VERSION);
     }
 
     @Test
@@ -126,7 +127,7 @@ class SpringBoot3ProjectGenerationTest {
     @ParameterizedTest(name = "{0}")
     @MethodSource("buildSystems")
     void generatesMainApplicationClass(String label, BuildSystem buildSystem, @TempDir Path dir) {
-        ProjectStructure project = testerFor(SPRING_BOOT_3_4_VERSION, dir).generate(buildDescription(buildSystem));
+        ProjectStructure project = testerFor(SPRING_BOOT_3_5_VERSION, dir).generate(buildDescription(buildSystem));
         assertThat(project).asJvmModule(JAVA_21)
                 .hasMainSource(PACKAGE_NAME, "MyAppApplication");
     }
@@ -134,7 +135,7 @@ class SpringBoot3ProjectGenerationTest {
     @ParameterizedTest(name = "{0}")
     @MethodSource("buildSystems")
     void generatesTestClass(String label, BuildSystem buildSystem, @TempDir Path dir) {
-        ProjectStructure project = testerFor(SPRING_BOOT_3_4_VERSION, dir).generate(buildDescription(buildSystem));
+        ProjectStructure project = testerFor(SPRING_BOOT_3_5_VERSION, dir).generate(buildDescription(buildSystem));
         assertThat(project).asJvmModule(JAVA_21)
                 .hasTestSource(PACKAGE_NAME, "MyAppApplicationTests");
     }
@@ -152,7 +153,7 @@ class SpringBoot3ProjectGenerationTest {
     }
 
     @ParameterizedTest(name = "Spring Boot {0}")
-    @ValueSource(strings = { SPRING_BOOT_3_3_VERSION, SPRING_BOOT_3_4_VERSION })
+    @ValueSource(strings = { SPRING_BOOT_3_3_VERSION, SPRING_BOOT_3_4_VERSION, SPRING_BOOT_3_5_VERSION })
     void generatesMavenProjectForMultipleSpringBoot3Versions(String bootVersion, @TempDir Path versionTempDir) {
         ProjectGeneratorTester versionedTester = testerFor(bootVersion, versionTempDir);
 
@@ -175,7 +176,7 @@ class SpringBoot3ProjectGenerationTest {
     @ParameterizedTest(name = "{0}")
     @MethodSource("gradleBuildSystems")
     void generatesGradleWrapper(String label, BuildSystem buildSystem, @TempDir Path dir) {
-        ProjectStructure project = testerFor(SPRING_BOOT_3_4_VERSION, dir).generate(buildDescription(buildSystem));
+        ProjectStructure project = testerFor(SPRING_BOOT_3_5_VERSION, dir).generate(buildDescription(buildSystem));
         assertThat(project).hasGradleWrapper();
         assertThat(project).textFile("gradle/wrapper/gradle-wrapper.properties")
                 .contains(GRADLE_8_WRAPPER_VERSION);

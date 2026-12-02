@@ -56,7 +56,7 @@ assert on the returned `ProjectStructure`:
 
 ```java
 MutableProjectDescription description = new MutableProjectDescription();
-description.setPlatformVersion(Version.parse("3.4.3"));
+description.setPlatformVersion(Version.parse("3.5.16"));
 description.setBuildSystem(BuildSystem.forId(MavenBuildSystem.ID));
 description.setLanguage(Language.forId("java", "21"));
 // ...
