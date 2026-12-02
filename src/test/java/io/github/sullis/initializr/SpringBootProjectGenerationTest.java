@@ -184,10 +184,19 @@ class SpringBootProjectGenerationTest {
                 .contains(expectedWrapperVersionPrefix);
     }
 
-    @Test
-    void generatedGradleProjectBuilds(@TempDir Path dir) {
+    private static void assumeJdkAtLeast(JavaVersion javaVersion) {
+        int requiredJdk = Integer.parseInt(javaVersion.language().jvmVersion());
+        assumeTrue(Runtime.version().feature() >= requiredJdk,
+                "Requires JDK " + requiredJdk + " or newer, running " + Runtime.version().feature());
+    }
+
+    @ParameterizedTest(name = "{0}")
+    @EnumSource(JavaVersion.class)
+    void generatedGradleProjectBuilds(JavaVersion javaVersion, @TempDir Path dir) {
+        assumeJdkAtLeast(javaVersion);
         ProjectStructure project = testerFor(SpringBootVersion.V4_2_0.version(), dir)
-                .generate(buildDescription(SupportedBuildSystem.GRADLE_KOTLIN.buildSystem()));
+                .generate(buildDescription(SupportedBuildSystem.GRADLE_KOTLIN.buildSystem(),
+                        SpringBootVersion.V4_2_0.version(), javaVersion.language()));
 
         WrapperInvoker.Result result = new GradleInvoker(project).run("build");
 
@@ -197,9 +206,7 @@ class SpringBootProjectGenerationTest {
     @ParameterizedTest(name = "{0}")
     @EnumSource(JavaVersion.class)
     void generatedMavenProjectBuilds(JavaVersion javaVersion, @TempDir Path dir) {
-        int requiredJdk = Integer.parseInt(javaVersion.language().jvmVersion());
-        assumeTrue(Runtime.version().feature() >= requiredJdk,
-                "Requires JDK " + requiredJdk + " or newer, running " + Runtime.version().feature());
+        assumeJdkAtLeast(javaVersion);
         ProjectStructure project = testerFor(SpringBootVersion.V4_2_0.version(), dir)
                 .generate(buildDescription(SupportedBuildSystem.MAVEN.buildSystem(),
                         SpringBootVersion.V4_2_0.version(), javaVersion.language()));
