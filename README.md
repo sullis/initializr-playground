@@ -67,7 +67,7 @@ assertThat(project).hasMavenBuild();
 
 ## Continuous integration
 
-GitHub Actions runs the build on `ubuntu-latest` with JDK 21 for every non-docs
+GitHub Actions runs the build on `ubuntu-latest` with JDK 25 for every non-docs
 push and pull request to `main` ([`ci.yml`](.github/workflows/ci.yml) →
 [`shared-build.yml`](.github/workflows/shared-build.yml)). Dependency updates
 arrive via [Dependabot](.github/dependabot.yml) and auto-merge once CI is green
