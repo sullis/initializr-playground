@@ -18,5 +18,14 @@ jobs:
         java-version: ${{ matrix.java }}
         distribution: 'temurin'
         cache: 'maven'
+    - name: Cache Gradle (used by generated projects)
+      uses: actions/cache@v6
+      with:
+        path: |
+          ~/.gradle/caches
+          ~/.gradle/wrapper
+        key: gradle-${{ runner.os }}-${{ hashFiles('pom.xml', '**/SpringBootVersion.java') }}
+        restore-keys: |
+          gradle-${{ runner.os }}-
     - name: Build
       run: mvn -ntp -B clean test
